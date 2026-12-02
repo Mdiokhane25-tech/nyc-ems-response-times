@@ -1,0 +1,45 @@
+=== 1. INCIDENTS REPRESENTED ===
+Aggregated rows: 108,299
+EMS incidents represented by those rows (2019-2026): 4,288,509
+Incidents in the 2022-2026 analysis window: 2,749,935
+Excluded, no ZIP code in the aggregated file: 24,130 incidents
+Excluded, no Census income match: 9,671 incidents in 52 ZIPs
+Excluded, ZIP with under 500 calls: 620 incidents in 4 ZIPs
+Final: 2,715,514 incidents in 180 ZIP codes
+Severity 1-3 calls 2022-2026, before filters: 2,825,646
+Excluded, invalid response time: 75,711 (2.7%)
+Excluded, valid but no ZIP code: 24,123
+
+=== 2. ZIP-LEVEL REGRESSION WITH 95% CONFIDENCE INTERVALS (n = ZIPs) ===
+dispatch_sec: slope -1.3 s per $100k (95% CI -3.9 to +1.3), R2 0.0055, p 0.322
+travel_sec: slope -8.9 s per $100k (95% CI -29.3 to +11.4), R2 0.0042, p 0.387
+
+=== 3. MULTIPLE REGRESSION: income + borough + severity + year + time of day ===
+(weighted by calls; standard errors clustered by ZIP)
+avg_dispatch_sec: income -2.6 s per $100k (95% CI -5.0 to -0.2), p 0.034
+    C(borough)[T.BROOKLYN]: -11.7 s (95% CI -14.1 to -9.2)
+    C(borough)[T.MANHATTAN]: -3.8 s (95% CI -6.4 to -1.3)
+    C(borough)[T.QUEENS]: -9.2 s (95% CI -11.1 to -7.3)
+    C(borough)[T.RICHMOND / STATEN ISLAND]: -23.0 s (95% CI -24.8 to -21.2)
+    C(tod, Treatment('other'))[T.overnight]: -3.9 s (95% CI -4.5 to -3.3)
+    C(tod, Treatment('other'))[T.rush]: -0.5 s (95% CI -0.9 to -0.2)
+avg_travel_sec: income -7.1 s per $100k (95% CI -24.8 to +10.6), p 0.433
+    C(borough)[T.BROOKLYN]: -34.1 s (95% CI -55.3 to -12.8)
+    C(borough)[T.MANHATTAN]: -29.6 s (95% CI -50.1 to -9.1)
+    C(borough)[T.QUEENS]: +7.5 s (95% CI -13.8 to +28.8)
+    C(borough)[T.RICHMOND / STATEN ISLAND]: -20.8 s (95% CI -38.5 to -3.2)
+    C(tod, Treatment('other'))[T.overnight]: -17.8 s (95% CI -23.0 to -12.7)
+    C(tod, Treatment('other'))[T.rush]: +21.2 s (95% CI +19.1 to +23.3)
+
+=== 4. SHARE OF CALLS OVER 10 MINUTES: UNDER $50K vs OVER $100K ===
+Under $50k: 24.4% (23 ZIPs)   Over $100k: 20.8% (65 ZIPs)
+Gap: +3.5 points (95% bootstrap CI +0.8 to +6.3, resampling ZIPs)
+
+=== 5. JANUARY-SEPTEMBER ONLY, ALL YEARS (citywide, all valid severity 1-3 calls) ===
+2022: dispatch 31 s, travel 6.78 min, 413,205 calls
+2023: dispatch 34 s, travel 6.73 min, 424,428 calls
+2024: dispatch 38 s, travel 7.01 min, 446,060 calls
+2025: dispatch 40 s, travel 7.35 min, 442,838 calls
+2026: dispatch 53 s, travel 8.39 min, 431,763 calls
+Dispatch change 2022 to 2026 (Jan-Sep vs Jan-Sep): +75%
+Bronx dispatch, Jan-Sep: 2022: 35 s, 2023: 37 s, 2024: 46 s, 2025: 51 s, 2026: 65 s
